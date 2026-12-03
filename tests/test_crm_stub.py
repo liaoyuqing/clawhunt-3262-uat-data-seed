@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+
 from app.config import Settings
 from app.generator import generate
 from app.integrations import CrmStubClient, build_client
 from app.sync import sync_to_crm
 
 ORG_ID = "org-uat-memberspace"
-PASSWORD = "UatSeed@2026"
 
 
 def test_stub_client_receives_all_generated_records(run_once):

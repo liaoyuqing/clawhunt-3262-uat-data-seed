@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+
 import re
 
 from sqlalchemy import select
@@ -13,7 +15,6 @@ from app.models import Contact, Lead, MemberCompany, StaffAccount
 ID_CARD_PATTERN = re.compile(r"^\d{17}[\dXx]$")
 
 ORG_ID = "org-uat-memberspace"
-PASSWORD = "UatSeed@2026"
 
 
 def test_pii_scan_reports_zero_findings(run_once):
@@ -23,7 +24,7 @@ def test_pii_scan_reports_zero_findings(run_once):
     assert findings == [], "个人信息扫描命中: %s" % scan.format_findings(findings)
 
 
-def test_all_phone_numbers_are_in_synthetic_block(run_once):
+def test_all_phone_numbers_use_test_prefix(run_once):
     with run_once() as session:
         generate(session, 20260101, ORG_ID, PASSWORD)
         numbers: list[str] = []
@@ -31,9 +32,9 @@ def test_all_phone_numbers_are_in_synthetic_block(run_once):
             numbers.extend(session.execute(select(model.mobile)).scalars().all())
     assert numbers
     for number in numbers:
-        assert number.startswith("139")
-        assert naming.PHONE_BLOCK_LOW <= int(number) <= naming.PHONE_BLOCK_HIGH
-        assert "00000" in number, "合成号应含连续 5 个 0，与真实号段明显不同"
+        assert number.startswith("TEST-"), "测试号必须以 TEST- 前缀标注，避免落入任何真实号段"
+        assert naming.is_synthetic_phone(number), "测试号应为 TEST- 前缀 + 8 位流水"
+        assert not number[1:].isdigit(), "TEST- 前缀后不应是纯数字手机号形态"
 
 
 def test_all_emails_use_reserved_domain(run_once):

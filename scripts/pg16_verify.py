@@ -56,6 +56,7 @@ def main() -> int:
         print("PG16_SKIP: 未安装 SQLAlchemy")
         return 2
 
+    from app.config import UAT_TEST_ONLY_PASSWORD as TEST_PASSWORD
     from app.db import create_engine_for, create_schema, drop_schema, session_scope
     from app.digest import collect
     from app.generator import generate
@@ -67,7 +68,7 @@ def main() -> int:
 
     Base.metadata.create_all(engine)
     with session_scope(engine) as session:
-        generate(session, args.seed, "org-uat-memberspace", "UatSeed@2026")
+        generate(session, args.seed, "org-uat-memberspace", os.environ.get("UAT_SEED_PASSWORD") or TEST_PASSWORD)
         counts, digests, dataset = collect(session)
 
     ok = True

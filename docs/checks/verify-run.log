@@ -13,16 +13,16 @@ $ python -m app verify --seed 20260101
 
 === 逐表摘要哈希比对 ===
 | uat_club | 961af04622720797 | 961af04622720797 | 一致 |
-| uat_contact | 4a27fa2b966048eb | 4a27fa2b966048eb | 一致 |
+| uat_contact | b78b6a1a687b13b0 | b78b6a1a687b13b0 | 一致 |
 | uat_event | c146ec6d8a40ebf1 | c146ec6d8a40ebf1 | 一致 |
-| uat_lead | 63fb62ee7a029ae4 | 63fb62ee7a029ae4 | 一致 |
+| uat_lead | b0ce688493946eb3 | b0ce688493946eb3 | 一致 |
 | uat_lease | bfb69c9757e4c0a0 | bfb69c9757e4c0a0 | 一致 |
 | uat_member_company | 3692a9c69206894d | 3692a9c69206894d | 一致 |
 | uat_opportunity | 180b73f42414dafe | 180b73f42414dafe | 一致 |
-| uat_staff_account | 1c12605b360abbf9 | 1c12605b360abbf9 | 一致 |
+| uat_staff_account | 008d253abca52a6e | 008d253abca52a6e | 一致 |
 | uat_supply_demand | a0012c43fc6e4943 | a0012c43fc6e4943 | 一致 |
 
-整库摘要哈希: e64b561e56f20fe7f1cbd1ae78323966321a92d42f750768accaf6351e97f415
+整库摘要哈希: 92d475b6394d30ecfc06021488a76f6f782fb6177a0f47c5146523588061cc4f
 两次是否一致: 是
 
 VERIFY_OK

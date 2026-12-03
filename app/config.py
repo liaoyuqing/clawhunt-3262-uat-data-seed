@@ -12,11 +12,12 @@ from dataclasses import dataclass
 DEFAULT_SEED = 20260101
 DEFAULT_DATABASE_URL = "sqlite+pysqlite:///:memory:"
 DEFAULT_ORG_ID = "org-uat-memberspace"
-# 未设置 UAT_SEED_PASSWORD 时使用的演示口令。
-# 这是一个公开的本地演示值，不是任何真实凭据：它必须是固定值，
-# 否则同一随机种子的两次生成会得到不同的密码散列，AC-2 的摘要一致性就不成立。
-# 正式 UAT 必须通过环境变量 UAT_SEED_PASSWORD 覆盖它。
-DEMO_PASSWORD = "UatSeed@2026"
+# 口令优先从环境变量 UAT_SEED_PASSWORD 读取；未设置时使用的兜底值如下。
+# 该兜底值字面即含 "TEST-ONLY" 与 "NOT-A-PRODUCTION-PASSWORD" 标记，
+# 是一眼可辨的测试专用固定口令，不对应任何真实系统账号，也无法用于生产环境。
+# 之所以必须固定：同一随机种子的两次生成要得到相同密码散列，否则 AC-2 摘要一致性不成立；
+# 正式 UAT 请务必设置 UAT_SEED_PASSWORD 覆盖它（见 README 环境变量表）。
+UAT_TEST_ONLY_PASSWORD = "TEST-ONLY-NOT-A-PRODUCTION-PASSWORD"
 
 
 def _text(name: str, default: str = "") -> str:
@@ -57,7 +58,8 @@ def load_settings() -> Settings:
 
     raw_password = os.environ.get("UAT_SEED_PASSWORD")
     from_env = bool(raw_password and raw_password.strip())
-    password = raw_password.strip() if from_env else DEMO_PASSWORD
+    # 未设置环境变量时回退到显式标注的测试专用固定口令，绝不硬编码任何生产可用口令
+    password = raw_password.strip() if from_env else UAT_TEST_ONLY_PASSWORD
 
     mode = _text("CRM_MODE", "stub").lower()
     if mode not in ("stub", "live"):

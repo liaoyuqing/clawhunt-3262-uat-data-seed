@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+
 from sqlalchemy import func, select
 
 from app import digest
@@ -22,7 +24,6 @@ EXPECTED = {
 }
 
 ORG_ID = "org-uat-memberspace"
-PASSWORD = "UatSeed@2026"
 
 
 def test_each_table_row_count_matches_requirement(run_once):

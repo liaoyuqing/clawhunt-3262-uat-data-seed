@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+
 from app.accounts import render_account_listing
 from app.generator import generate
 from app.roles import POSITIONS
 
 ORG_ID = "org-uat-memberspace"
-PASSWORD = "UatSeed@2026"
 
 
 def _account_rows(listing: str) -> list[str]:
@@ -57,5 +58,5 @@ def test_listing_marks_phone_numbers_as_synthetic(run_once):
     with run_once() as session:
         generate(session, 20260101, ORG_ID, PASSWORD)
         listing = render_account_listing(session, 20260101, password_from_env=True)
-    assert "13900000000" in listing
-    assert "13900000999" in listing
+    assert "TEST-00000001" in listing
+    assert "合成测试号" in listing

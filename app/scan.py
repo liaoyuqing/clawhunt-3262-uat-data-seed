@@ -4,7 +4,7 @@
 扫描数据库中全部文本列，判断是否出现会被当成真实个人信息的模式。
 
 判定规则（命中即视为不合规，扫描脚本退出码非 0）：
-1. 手机号不在合成号段 13900000000 - 13900000999 内；
+1. 手机号不是显式 "TEST-" 前缀的合成测试号（非真实号段）；
 2. 邮箱域名不是保留域名 uat.example.invalid；
 3. 人员姓名字段缺少 UAT- 合成标记；
 4. 企业名 / 活动名 / 供需标题缺少「虚构」标记；
@@ -91,12 +91,9 @@ def _check_rule(rule: str, value: str) -> str:
     """返回空串代表通过，返回非空代表命中原因。"""
 
     if rule == "mobile":
-        if not MOBILE_PATTERN.match(value):
+        if naming.is_synthetic_phone(value):
             return ""
-        number = int(value)
-        if naming.PHONE_BLOCK_LOW <= number <= naming.PHONE_BLOCK_HIGH:
-            return ""
-        return "手机号不在合成号段内，疑似真实号码"
+        return "手机号不是 TEST- 前缀合成测试号，疑似真实号码"
     if rule == "email":
         if not EMAIL_PATTERN.match(value):
             return ""
@@ -152,7 +149,7 @@ def format_findings(findings: list[ScanFinding]) -> str:
     if not findings:
         return (
             "SCAN_OK: 全部检查项 0 命中"
-            "（合成号段手机号、保留域名邮箱、合成姓名、虚构企业名与标题、UAT 前缀统一社会信用代码、无身份证号形态串）"
+            "（TEST- 前缀合成测试号、保留域名邮箱、合成姓名、虚构企业名与标题、UAT 前缀统一社会信用代码、无身份证号形态串）"
         )
     lines = ["SCAN_FAIL: 命中 %d 处" % len(findings)]
     for finding in findings[:50]:

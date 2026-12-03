@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+
 from sqlalchemy import select
 
 from app import digest
@@ -9,7 +11,6 @@ from app.generator import generate
 from app.models import StaffAccount
 
 ORG_ID = "org-uat-memberspace"
-PASSWORD = "UatSeed@2026"
 
 
 def _generate_once(run_once, seed):

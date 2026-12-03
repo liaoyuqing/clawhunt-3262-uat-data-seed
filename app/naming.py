@@ -3,8 +3,9 @@
 本模块是全仓库唯一产生人名、企业名、手机号、邮箱、统一社会信用代码的地方，
 取值全部来自下面的固定词表与确定性算法，不读取任何外部数据集，因此不含真实个人信息。
 
-手机号约定：合成号段固定为 139 开头 + 5 个 0 + 3 位流水，落在 13900000000 - 13900000999，
-与运营商真实可分配号段明显不同（连续 5 个 0），仅供 UAT 使用。
+手机号约定：一律使用显式 "TEST-" 前缀 + 8 位流水（如 TEST-00000001）。
+这不是任何运营商号段，也不对应任何真实用户，纯属 UAT 测试标记值；
+README 与交付正文均注明「合成测试号，不对应任何真实用户」。
 """
 
 from __future__ import annotations
@@ -12,10 +13,10 @@ from __future__ import annotations
 import hashlib
 import random
 
-PHONE_PREFIX = "139"
+# 合成测试号：显式 TEST- 前缀 + 8 位流水，非真实号段
+PHONE_PREFIX = "TEST-"
 PHONE_SERIAL_WIDTH = 8
-PHONE_BLOCK_LOW = 13900000000
-PHONE_BLOCK_HIGH = 13900000999
+PHONE_DIGITS = 8
 PERSON_NAME_MARKER = "UAT-"
 COMPANY_NAME_MARKER = "（虚构）"
 EMAIL_DOMAIN = "uat.example.invalid"
@@ -96,11 +97,20 @@ def rng_for(seed: int, key: str) -> random.Random:
 
 
 def phone_for_serial(serial: int) -> str:
-    """按流水号生成合成手机号。"""
+    """按流水号生成合成测试号（TEST- 前缀 + 8 位流水，非真实号段）。"""
 
-    if serial < 1 or serial > 999:
-        raise ValueError("合成手机号流水号必须在 1 - 999 之间，当前值: %d" % serial)
-    return "%s%0*d" % (PHONE_PREFIX, PHONE_SERIAL_WIDTH, serial)
+    if serial < 1 or serial > 99999999:
+        raise ValueError("合成测试号流水号必须在 1 - 99999999 之间，当前值: %d" % serial)
+    return "%s%0*d" % (PHONE_PREFIX, PHONE_DIGITS, serial)
+
+
+def is_synthetic_phone(value: str) -> bool:
+    """判断是否为本项目合成的 TEST- 测试号（非真实号段）。"""
+
+    if not value.startswith(PHONE_PREFIX):
+        return False
+    tail = value[len(PHONE_PREFIX):]
+    return tail.isdigit() and len(tail) == PHONE_DIGITS
 
 
 def person_name(rng: random.Random) -> str:

@@ -106,15 +106,15 @@ python scripts/pg16_verify.py --seed 20260101 --drop                # 可选：P
 
 生成的数据全部来自 app/naming.py 里的固定语料池，不读取任何外部数据集。合成规则：
 
-- 手机号：139 开头 + 5 个 0 + 3 位流水，固定落在 13900000000 - 13900000999，
-  该号段含连续 5 个 0，与运营商真实可分配号段明显不同；
+- 手机号：一律使用显式 "TEST-" 前缀 + 8 位流水（如 TEST-00000001），这是合成测试号，
+  不对应任何真实用户，也不属于任何运营商真实号段；
 - 邮箱：保留域名 uat.example.invalid，无法路由到任何真实邮箱；
 - 姓名：统一带 UAT- 前缀；
 - 企业名、活动名、供需标题：统一带「虚构」标记；
 - 统一社会信用代码：统一 UAT 前缀。
 
 `python -m app scan` 会扫描全部文本列，按上面 5 条规则加一条身份证号形态规则判定，
-命中即退出码非 0。测试 tests/test_no_pii.py 同时用独立断言复核同一批事实。
+命中即退出码非 0。测试 tests/test_no_pii.py 同时用独立断言复核同一批事实。所有手机号均为合成测试号，不对应任何真实用户。
 
 ## 七、S2-CRM 对接点
 
@@ -140,7 +140,7 @@ external_id 用各对象的业务编码（UAT-MC-001、UAT-LD-001 等），保�
 | UAT_SEED | 20260101 | 随机种子 |
 | UAT_DATABASE_URL | sqlite+pysqlite:///:memory: | 数据库连接串；切 PostgreSQL 时改为 postgresql+psycopg://<user>:<password>@<host>:<port>/<dbname> |
 | UAT_ORG_ID | org-uat-memberspace | 机构标识，写入每张业务表的 org_id |
-| UAT_SEED_PASSWORD | 未设置时用内置演示口令 | 员工账号初始口令；正式 UAT 请设置该变量后重新生成 |
+| UAT_SEED_PASSWORD | 未设置时用显式测试专用固定口令 TEST-ONLY-NOT-A-PRODUCTION-PASSWORD（仅 UAT 测试、非生产） | 员工账号初始口令；正式 UAT 必须设置该变量后重新生成 |
 | CRM_MODE | stub | stub 走进程内接口桩，live 走真实 S2-CRM |
 | CRM_API_BASE_URL | 空 | live 模式必填，S2-CRM 服务地址 |
 | CRM_API_TOKEN | 空 | live 模式必填，从环境变量读取 |

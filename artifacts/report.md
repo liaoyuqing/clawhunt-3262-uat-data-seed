@@ -19,15 +19,15 @@
 | 表 | 摘要哈希 |
 | --- | --- |
 | uat_club | 961af046227207971e83e5558cda78d52faf0f77f78661c9c4c9729f59e10e70 |
-| uat_contact | 4a27fa2b966048eb2eb6f94e8a237268dffb1fd6a59a63dfceb4c8b35d8f3d2b |
+| uat_contact | b78b6a1a687b13b0ef023d9d31db9f2224e759ae444ddc4e1b8334b8d746d283 |
 | uat_event | c146ec6d8a40ebf1b7c897f62a27656fcf3d34adf1031dfd865b8d713602911c |
-| uat_lead | 63fb62ee7a029ae4ef409f2e2533fc6115ea3cac636fb2487a4600086357b93c |
+| uat_lead | b0ce688493946eb3c6faf33f5220db6cd14c2b0b5cab46cbbbbb8b2bbf3cab1a |
 | uat_lease | bfb69c9757e4c0a0334935c5629396eb9df49e9f00d586df8a3d3fe7a5dfedf8 |
 | uat_member_company | 3692a9c69206894d6b1a0c2ef6312706e3f722b43d83a84c60d768bcc6f3e78a |
 | uat_opportunity | 180b73f42414dafe194faf2865cb69ba129c9f8960527987565ffd81194d6049 |
-| uat_staff_account | 1c12605b360abbf9ed933632d705651915e3e66fc95827aff2092fa5a309fbb5 |
+| uat_staff_account | 008d253abca52a6ef3fc4fd3e3681f219a2294bad1dabdb1c529192b345ef66a |
 | uat_supply_demand | a0012c43fc6e494313c2449519522490f5a44c758ebced717950d3388bcf221d |
-| DATASET | e64b561e56f20fe7f1cbd1ae78323966321a92d42f750768accaf6351e97f415 |
+| DATASET | 92d475b6394d30ecfc06021488a76f6f782fb6177a0f47c5146523588061cc4f |
 
 岗位覆盖: 8 / 8
 
@@ -37,18 +37,18 @@
 
 | 岗位 | 岗位编码 | 登录名 | 显示名 | 所属会所 | 邮箱 | 合成手机号 | 状态 | 超级管理员 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 平台管理员 | platform_admin | uat_platform_admin_1 | UAT-平台管理员甲 | 虚构会所申（虚构） | uat_platform_admin_1@uat.example.invalid | 13900000001 | 在职 | 是 |
-| 平台管理员 | platform_admin | uat_platform_admin_2 | UAT-平台管理员申 | 虚构会所甲（虚构） | uat_platform_admin_2@uat.example.invalid | 13900000002 | 在职 | 否 |
-| 招商主管 | bd_lead | uat_bd_lead_1 | UAT-招商主管甲 | 虚构会所申（虚构） | uat_bd_lead_1@uat.example.invalid | 13900000003 | 在职 | 否 |
-| 招商主管 | bd_lead | uat_bd_lead_2 | UAT-招商主管申 | 虚构会所甲（虚构） | uat_bd_lead_2@uat.example.invalid | 13900000004 | 在职 | 否 |
-| 招商业务员 | bd_specialist | uat_bd_specialist_1 | UAT-招商业务员甲 | 虚构会所申（虚构） | uat_bd_specialist_1@uat.example.invalid | 13900000005 | 在职 | 否 |
-| 招商业务员 | bd_specialist | uat_bd_specialist_2 | UAT-招商业务员申 | 虚构会所甲（虚构） | uat_bd_specialist_2@uat.example.invalid | 13900000006 | 在职 | 否 |
-| 会员服务专员 | member_service | uat_member_service_1 | UAT-会员服务专员甲 | 虚构会所申（虚构） | uat_member_service_1@uat.example.invalid | 13900000007 | 在职 | 否 |
-| 会员服务专员 | member_service | uat_member_service_2 | UAT-会员服务专员申 | 虚构会所甲（虚构） | uat_member_service_2@uat.example.invalid | 13900000008 | 在职 | 否 |
-| 运营专员 | operation | uat_operation_1 | UAT-运营专员甲 | 虚构会所申（虚构） | uat_operation_1@uat.example.invalid | 13900000009 | 在职 | 否 |
-| 活动策划 | event_planner | uat_event_planner_1 | UAT-活动策划甲 | 虚构会所甲（虚构） | uat_event_planner_1@uat.example.invalid | 13900000010 | 在职 | 否 |
-| 财务会计 | finance | uat_finance_1 | UAT-财务会计甲 | 虚构会所申（虚构） | uat_finance_1@uat.example.invalid | 13900000011 | 在职 | 否 |
-| 前台接待 | front_desk | uat_front_desk_1 | UAT-前台接待甲 | 虚构会所甲（虚构） | uat_front_desk_1@uat.example.invalid | 13900000012 | 在职 | 否 |
+| 平台管理员 | platform_admin | uat_platform_admin_1 | UAT-平台管理员甲 | 虚构会所申（虚构） | uat_platform_admin_1@uat.example.invalid | TEST-00000001 | 在职 | 是 |
+| 平台管理员 | platform_admin | uat_platform_admin_2 | UAT-平台管理员申 | 虚构会所甲（虚构） | uat_platform_admin_2@uat.example.invalid | TEST-00000002 | 在职 | 否 |
+| 招商主管 | bd_lead | uat_bd_lead_1 | UAT-招商主管甲 | 虚构会所申（虚构） | uat_bd_lead_1@uat.example.invalid | TEST-00000003 | 在职 | 否 |
+| 招商主管 | bd_lead | uat_bd_lead_2 | UAT-招商主管申 | 虚构会所甲（虚构） | uat_bd_lead_2@uat.example.invalid | TEST-00000004 | 在职 | 否 |
+| 招商业务员 | bd_specialist | uat_bd_specialist_1 | UAT-招商业务员甲 | 虚构会所申（虚构） | uat_bd_specialist_1@uat.example.invalid | TEST-00000005 | 在职 | 否 |
+| 招商业务员 | bd_specialist | uat_bd_specialist_2 | UAT-招商业务员申 | 虚构会所甲（虚构） | uat_bd_specialist_2@uat.example.invalid | TEST-00000006 | 在职 | 否 |
+| 会员服务专员 | member_service | uat_member_service_1 | UAT-会员服务专员甲 | 虚构会所申（虚构） | uat_member_service_1@uat.example.invalid | TEST-00000007 | 在职 | 否 |
+| 会员服务专员 | member_service | uat_member_service_2 | UAT-会员服务专员申 | 虚构会所甲（虚构） | uat_member_service_2@uat.example.invalid | TEST-00000008 | 在职 | 否 |
+| 运营专员 | operation | uat_operation_1 | UAT-运营专员甲 | 虚构会所申（虚构） | uat_operation_1@uat.example.invalid | TEST-00000009 | 在职 | 否 |
+| 活动策划 | event_planner | uat_event_planner_1 | UAT-活动策划甲 | 虚构会所甲（虚构） | uat_event_planner_1@uat.example.invalid | TEST-00000010 | 在职 | 否 |
+| 财务会计 | finance | uat_finance_1 | UAT-财务会计甲 | 虚构会所申（虚构） | uat_finance_1@uat.example.invalid | TEST-00000011 | 在职 | 否 |
+| 前台接待 | front_desk | uat_front_desk_1 | UAT-前台接待甲 | 虚构会所甲（虚构） | uat_front_desk_1@uat.example.invalid | TEST-00000012 | 在职 | 否 |
 
 ## 岗位覆盖统计
 
@@ -63,7 +63,7 @@
 | 财务会计 | finance | 1 | uat_finance_1 |
 | 前台接待 | front_desk | 1 | uat_front_desk_1 |
 
-说明：所有账号、邮箱与手机号均为合成数据，手机号固定落在 13900000000 - 13900000999 合成号段内。
+说明：所有账号、邮箱与手机号均为合成数据。手机号为 TEST- 前缀的合成测试号（如 TEST-00000001），不对应任何真实用户，也不属于任何运营商真实号段。
 
-提示：本次运行未设置 UAT_SEED_PASSWORD，账号口令使用的是内置演示口令，正式 UAT 前请设置该环境变量并重新生成。
+提示：本次运行未设置 UAT_SEED_PASSWORD，账号口令使用显式标注的测试专用固定口令（仅 UAT 测试、非生产，清单不打印明文）；正式 UAT 前请设置该环境变量并重新生成。
 

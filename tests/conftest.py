@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD  # noqa: E402
 from app.config import load_settings  # noqa: E402
 from app.db import create_engine_for, create_schema, session_scope  # noqa: E402
 
 SEED = 20260101
 ORG_ID = "org-uat-memberspace"
-PASSWORD = "UatSeed@2026"
 
 
 @pytest.fixture()

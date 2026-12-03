@@ -83,8 +83,8 @@ def render_account_listing(session: Session, seed: int, password_from_env: bool)
             % (position.name, position.code, len(names), "、".join(names) if names else "-")
         )
     lines.append("")
-    lines.append("说明：所有账号、邮箱与手机号均为合成数据，手机号固定落在 13900000000 - 13900000999 合成号段内。")
+    lines.append("说明：所有账号、邮箱与手机号均为合成数据。手机号为 TEST- 前缀的合成测试号（如 TEST-00000001），不对应任何真实用户，也不属于任何运营商真实号段。")
     if not password_from_env:
         lines.append("")
-        lines.append("提示：本次运行未设置 UAT_SEED_PASSWORD，账号口令使用的是内置演示口令，正式 UAT 前请设置该环境变量并重新生成。")
+        lines.append("提示：本次运行未设置 UAT_SEED_PASSWORD，账号口令使用显式标注的测试专用固定口令（仅 UAT 测试、非生产，清单不打印明文）；正式 UAT 前请设置该环境变量并重新生成。")
     return "\n".join(lines) + "\n"
