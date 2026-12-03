@@ -5,30 +5,39 @@
 
 | 文件 | HTTP 状态 | 字节数 | 与提交内容逐字节一致 |
 | --- | --- | --- | --- |
-| README.md | 200 | 9813 | 是 |
-| app/generator.py | 200 | 14792 | 是 |
+| README.md | 200 | 10191 | 是 |
+| app/generator.py | 200 | 14756 | 是 |
 | app/naming.py | 200 | 5651 | 是 |
 | app/roles.py | 200 | 1484 | 是 |
-| app/digest.py | 200 | 3411 | 是 |
-| app/config.py | 200 | 2958 | 是 |
+| app/digest.py | 200 | 3863 | 是 |
+| app/config.py | 200 | 2457 | 是 |
 | app/scan.py | 200 | 5203 | 是 |
-| app/cli.py | 200 | 10469 | 是 |
+| app/cli.py | 200 | 10441 | 是 |
 | app/integrations/crm_client.py | 200 | 5360 | 是 |
-| docs/checks/ac-states.log | 200 | 3697 | 是 |
-| docs/checks/pytest.log | 200 | 1068 | 是 |
-| docs/checks/verify-run.log | 200 | 1164 | 是 |
-| docs/checks/scan.log | 200 | 241 | 是 |
-| docs/checks/run-checks.log | 200 | 4278 | 是 |
-| docs/checks/text-scan.log | 200 | 214 | 是 |
-| docs/checks/pg16-run.log | 200 | 1532 | 是 |
-| artifacts/accounts.md | 200 | 3650 | 是 |
+| requirements.txt | 200 | 38 | 是 |
+| requirements-pg16.txt | 200 | 70 | 是 |
+| pyproject.toml | 200 | 504 | 是 |
+| docs/checks/ac-states.log | 200 | 3953 | 是 |
+| docs/checks/pytest.log | 200 | 2242 | 是 |
+| docs/checks/verify-run.log | 200 | 1982 | 是 |
+| docs/checks/seed-run.log | 200 | 4196 | 是 |
+| docs/checks/scan.log | 200 | 164 | 是 |
+| docs/checks/run-checks.log | 200 | 9588 | 是 |
+| docs/checks/text-scan.log | 200 | 166 | 是 |
+| docs/checks/pg16-run.log | 200 | 1576 | 是 |
+| docs/checks/repo-status.log | 200 | 1447 | 是 |
+| artifacts/accounts.md | 200 | 3397 | 是 |
+| artifacts/report.md | 200 | 4798 | 是 |
 | artifacts/summary.json | 200 | 1407 | 是 |
 | scripts/run_checks.py | 200 | 2459 | 是 |
 | scripts/scan_repo_text.py | 200 | 4141 | 是 |
-| tests/test_determinism.py | 200 | 1682 | 是 |
-| tests/test_no_pii.py | 200 | 3264 | 是 |
+| scripts/pg16_verify.py | 200 | 2981 | 是 |
+| tests/test_determinism.py | 200 | 1654 | 是 |
+| tests/test_no_pii.py | 200 | 3236 | 是 |
+| tests/conftest.py | 200 | 1798 | 是 |
 
 ## 二、公开性核对（GitHub API）
 - GET /repos/liaoyuqing/clawhunt-3262-uat-data-seed -> HTTP 200
-- private = false, default_branch = main
-- 结论: 全部 HTTP 200，仓库 private=false（public），匿名可读成立
+- private = false, visibility = public, default_branch = main
+- 远端 main 分支（本次交付对应提交见交付正文第八节复现清单）
+- 结论: 全部 HTTP 200 且逐字节一致，仓库 private=false（public），匿名可读成立
