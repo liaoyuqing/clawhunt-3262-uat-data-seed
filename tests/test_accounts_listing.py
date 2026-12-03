@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+from conftest import PASSWORD
 
 from app.accounts import render_account_listing
 from app.generator import generate
@@ -27,7 +27,7 @@ def _account_rows(listing: str) -> list[str]:
 def test_listing_contains_every_position_and_account(run_once):
     with run_once() as session:
         generate(session, 20260101, ORG_ID, PASSWORD)
-        listing = render_account_listing(session, 20260101, password_from_env=True)
+        listing = render_account_listing(session, 20260101)
     for position in POSITIONS:
         assert position.name in listing
         assert position.code in listing
@@ -39,7 +39,7 @@ def test_listing_contains_every_position_and_account(run_once):
 def test_listing_covers_every_position_with_at_least_one_account(run_once):
     with run_once() as session:
         generate(session, 20260101, ORG_ID, PASSWORD)
-        listing = render_account_listing(session, 20260101, password_from_env=True)
+        listing = render_account_listing(session, 20260101)
     rows = _account_rows(listing)
     covered = {row.strip("|").split("|")[2].strip() for row in rows}
     for position in POSITIONS:
@@ -49,7 +49,7 @@ def test_listing_covers_every_position_with_at_least_one_account(run_once):
 def test_listing_does_not_print_plaintext_password(run_once):
     with run_once() as session:
         generate(session, 20260101, ORG_ID, PASSWORD)
-        listing = render_account_listing(session, 20260101, password_from_env=False)
+        listing = render_account_listing(session, 20260101)
     assert PASSWORD not in listing
     assert "UAT_SEED_PASSWORD" in listing
 
@@ -57,6 +57,6 @@ def test_listing_does_not_print_plaintext_password(run_once):
 def test_listing_marks_phone_numbers_as_synthetic(run_once):
     with run_once() as session:
         generate(session, 20260101, ORG_ID, PASSWORD)
-        listing = render_account_listing(session, 20260101, password_from_env=True)
+        listing = render_account_listing(session, 20260101)
     assert "TEST-00000001" in listing
     assert "合成测试号" in listing

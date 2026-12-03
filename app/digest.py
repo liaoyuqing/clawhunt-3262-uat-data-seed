@@ -12,6 +12,10 @@
 
 这样同一份数据在任何机器、任何库上都会得到同一摘要，
 因此可以用「两次生成摘要一致」作为 AC-2 的可执行断言。
+
+凭据类列（如员工口令散列 password_hash）不参与摘要：
+它只反映运行环境提供的口令，与业务数据本身无关；
+排除后，任何人在任意口令下都能复现同一业务数据摘要。
 """
 
 from __future__ import annotations
@@ -50,6 +54,9 @@ TABLE_ORDER: tuple[type[Base], ...] = (
     Lease,
 )
 
+# 凭据类列不参与业务数据摘要，保证摘要与运行口令无关、可被任何人复现
+EXCLUDED_COLUMNS: frozenset[str] = frozenset({"password_hash"})
+
 
 def normalize(value: Any) -> str:
     """把任意列值规范化为稳定字符串。"""
@@ -74,6 +81,8 @@ def row_signature(row: Any) -> str:
 
     parts = []
     for column in sorted(row.__table__.columns.keys()):
+        if column in EXCLUDED_COLUMNS:
+            continue
         parts.append("%s=%s" % (column, normalize(getattr(row, column))))
     return "\x1f".join(parts)
 

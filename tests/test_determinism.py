@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+from conftest import PASSWORD
 
 from sqlalchemy import select
 

@@ -56,19 +56,22 @@ def main() -> int:
         print("PG16_SKIP: 未安装 SQLAlchemy")
         return 2
 
-    from app.config import UAT_TEST_ONLY_PASSWORD as TEST_PASSWORD
     from app.db import create_engine_for, create_schema, drop_schema, session_scope
     from app.digest import collect
     from app.generator import generate
     from app.models import Base
 
+    password = os.environ.get("UAT_SEED_PASSWORD")
+    if not password:
+        print("PG16_SKIP: 未设置环境变量 UAT_SEED_PASSWORD，跳过 PostgreSQL 16 加验")
+        return 2
     engine = create_engine_for(url)
     version = engine.connect().execute(sqlalchemy.text("select version()")).scalar_one()
     print("数据库版本: %s" % version)
 
     Base.metadata.create_all(engine)
     with session_scope(engine) as session:
-        generate(session, args.seed, "org-uat-memberspace", os.environ.get("UAT_SEED_PASSWORD") or TEST_PASSWORD)
+        generate(session, args.seed, "org-uat-memberspace", password)
         counts, digests, dataset = collect(session)
 
     ok = True

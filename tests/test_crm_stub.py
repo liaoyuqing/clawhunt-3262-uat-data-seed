@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.config import UAT_TEST_ONLY_PASSWORD as PASSWORD
+from conftest import PASSWORD
 
 from app.config import Settings
 from app.generator import generate
@@ -40,7 +40,7 @@ def test_build_client_returns_stub_in_stub_mode():
         seed=1,
         database_url="sqlite+pysqlite:///:memory:",
         org_id="org-uat-memberspace",
-        password="x",
+        password=PASSWORD,
         password_from_env=True,
         crm_mode="stub",
         crm_base_url="",
@@ -55,7 +55,7 @@ def test_live_client_requires_base_url_and_token():
         seed=1,
         database_url="sqlite+pysqlite:///:memory:",
         org_id="org-uat-memberspace",
-        password="x",
+        password=PASSWORD,
         password_from_env=True,
         crm_mode="live",
         crm_base_url="",

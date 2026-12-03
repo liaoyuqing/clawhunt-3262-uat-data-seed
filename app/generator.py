@@ -78,7 +78,6 @@ class SeedOutcome:
     table_digests: dict[str, str] = field(default_factory=dict)
     dataset_digest: str = ""
     staff_by_position: dict[str, list[str]] = field(default_factory=dict)
-    password_from_env: bool = False
     account_listing: str = ""
 
 

@@ -1,7 +1,7 @@
 """运行配置。
 
-约定：连接串、凭据、开关一律从环境变量读取，代码内不保存任何真实密钥。
-环境变量清单见 README「运行前提」一节。
+约定：连接串、凭据、开关一律从环境变量读取；代码内不保存任何口令字面量，
+未提供必需凭据时直接失败，绝不静默回退到内置值。环境变量清单见 README。
 """
 
 from __future__ import annotations
@@ -12,12 +12,6 @@ from dataclasses import dataclass
 DEFAULT_SEED = 20260101
 DEFAULT_DATABASE_URL = "sqlite+pysqlite:///:memory:"
 DEFAULT_ORG_ID = "org-uat-memberspace"
-# 口令优先从环境变量 UAT_SEED_PASSWORD 读取；未设置时使用的兜底值如下。
-# 该兜底值字面即含 "TEST-ONLY" 与 "NOT-A-PRODUCTION-PASSWORD" 标记，
-# 是一眼可辨的测试专用固定口令，不对应任何真实系统账号，也无法用于生产环境。
-# 之所以必须固定：同一随机种子的两次生成要得到相同密码散列，否则 AC-2 摘要一致性不成立；
-# 正式 UAT 请务必设置 UAT_SEED_PASSWORD 覆盖它（见 README 环境变量表）。
-UAT_TEST_ONLY_PASSWORD = "TEST-ONLY-NOT-A-PRODUCTION-PASSWORD"
 
 
 def _text(name: str, default: str = "") -> str:
@@ -48,7 +42,7 @@ class Settings:
 
 
 def load_settings() -> Settings:
-    """从环境变量装配配置；取值非法时直接失败，不静默兜底。"""
+    """从环境变量装配配置；取值缺失或非法时直接失败，不静默兜底。"""
 
     seed_text = _text("UAT_SEED", str(DEFAULT_SEED))
     try:
@@ -56,10 +50,11 @@ def load_settings() -> Settings:
     except ValueError as exc:
         raise SystemExit("环境变量 UAT_SEED 必须是整数，当前值: " + seed_text) from exc
 
+    # 口令只从环境变量读取，代码里不留任何口令字面量；未设置直接失败退出。
     raw_password = os.environ.get("UAT_SEED_PASSWORD")
-    from_env = bool(raw_password and raw_password.strip())
-    # 未设置环境变量时回退到显式标注的测试专用固定口令，绝不硬编码任何生产可用口令
-    password = raw_password.strip() if from_env else UAT_TEST_ONLY_PASSWORD
+    if not raw_password or not raw_password.strip():
+        raise SystemExit("UAT_SEED_PASSWORD 必须通过环境变量提供")
+    password = raw_password.strip()
 
     mode = _text("CRM_MODE", "stub").lower()
     if mode not in ("stub", "live"):
@@ -76,7 +71,7 @@ def load_settings() -> Settings:
         database_url=_text("UAT_DATABASE_URL", DEFAULT_DATABASE_URL),
         org_id=_text("UAT_ORG_ID", DEFAULT_ORG_ID),
         password=password,
-        password_from_env=from_env,
+        password_from_env=True,
         crm_mode=mode,
         crm_base_url=_text("CRM_API_BASE_URL", ""),
         crm_api_token=_text("CRM_API_TOKEN", ""),

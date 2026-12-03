@@ -57,7 +57,7 @@ def _seed_once(engine, settings, seed: int):
     with session_scope(engine) as session:
         outcome = generate(session, seed, settings.org_id, settings.password)
         counts, digests, dataset = digest.collect(session)
-        listing = render_account_listing(session, seed, settings.password_from_env)
+        listing = render_account_listing(session, seed)
         accounts = session.execute(
             select(StaffAccount).order_by(StaffAccount.position_code, StaffAccount.username)
         ).scalars().all()

@@ -54,9 +54,16 @@ pip install -r requirements.txt
 
 主路径只用 SQLite 内存库，随 Python 标准库自带，无需额外安装数据库。
 
+运行前必须导出员工口令环境变量（必填，无内置默认值）：
+
+```
+export UAT_SEED_PASSWORD=<你的测试口令>    # Windows: set UAT_SEED_PASSWORD=<你的测试口令>
+```
+
 ## 三、生成与验证命令
 
 ```
+export UAT_SEED_PASSWORD=<你的测试口令>
 python -m app seed --seed 20260101 --out-dir artifacts --sync-crm   # 生成数据 + 账号清单 + 摘要
 python -m app verify --seed 20260101                                # 两次生成一致性校验
 python -m app scan --seed 20260101                                  # 个人信息扫描
@@ -99,8 +106,10 @@ python scripts/pg16_verify.py --seed 20260101 --drop                # 可选：P
 3. 时间字段取自固定基准时刻加确定性偏移，不取当前时间；
 4. 密码散列的盐由 sha256("种子:salt:登录名") 派生，PBKDF2 结果稳定。
 
-摘要哈希口径：每行所有列按列名排序拼成签名，整表按主键排序逐行拼接，取 SHA-256；
-整库摘要再把各表摘要按固定表序哈希一次。改动种子后摘要会变化，测试里有反向用例覆盖。
+摘要哈希口径：每行各列按列名排序拼成签名，整表按主键排序逐行拼接，取 SHA-256；
+整库摘要再把各表摘要按固定表序哈希一次。凭据类列（password_hash）不参与摘要，
+因此摘要只反映业务数据本身、与运行口令无关，任何人在任一口令下都能复现同一摘要。
+改动种子后摘要会变化，测试里有反向用例覆盖。
 
 ## 六、无真实个人信息
 
@@ -140,7 +149,7 @@ external_id 用各对象的业务编码（UAT-MC-001、UAT-LD-001 等），保�
 | UAT_SEED | 20260101 | 随机种子 |
 | UAT_DATABASE_URL | sqlite+pysqlite:///:memory: | 数据库连接串；切 PostgreSQL 时改为 postgresql+psycopg://<user>:<password>@<host>:<port>/<dbname> |
 | UAT_ORG_ID | org-uat-memberspace | 机构标识，写入每张业务表的 org_id |
-| UAT_SEED_PASSWORD | 未设置时用显式测试专用固定口令 TEST-ONLY-NOT-A-PRODUCTION-PASSWORD（仅 UAT 测试、非生产） | 员工账号初始口令；正式 UAT 必须设置该变量后重新生成 |
+| UAT_SEED_PASSWORD | 无默认值，必填 | 员工账号初始口令；只从环境变量读取，未设置时各命令直接报错退出，代码内不保存任何口令字面量 |
 | CRM_MODE | stub | stub 走进程内接口桩，live 走真实 S2-CRM |
 | CRM_API_BASE_URL | 空 | live 模式必填，S2-CRM 服务地址 |
 | CRM_API_TOKEN | 空 | live 模式必填，从环境变量读取 |

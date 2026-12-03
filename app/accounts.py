@@ -37,7 +37,7 @@ def collect_account_rows(session: Session) -> list[dict[str, str]]:
     return rows
 
 
-def render_account_listing(session: Session, seed: int, password_from_env: bool) -> str:
+def render_account_listing(session: Session, seed: int) -> str:
     """渲染各岗位测试账号清单（Markdown）。"""
 
     rows = collect_account_rows(session)
@@ -49,7 +49,7 @@ def render_account_listing(session: Session, seed: int, password_from_env: bool)
     lines.append("# UAT 各岗位测试账号清单（虚构数据，种子 %d）" % seed)
     lines.append("")
     lines.append(
-        "共 %d 个账号，覆盖 %d 个岗位。登录口令取自环境变量 UAT_SEED_PASSWORD（未设置时用演示口令），本清单不打印明文口令。"
+        "共 %d 个账号，覆盖 %d 个岗位。登录口令只从环境变量 UAT_SEED_PASSWORD 读取，本清单不打印明文口令。"
         % (len(rows), len(POSITIONS))
     )
     lines.append("")
@@ -84,7 +84,4 @@ def render_account_listing(session: Session, seed: int, password_from_env: bool)
         )
     lines.append("")
     lines.append("说明：所有账号、邮箱与手机号均为合成数据。手机号为 TEST- 前缀的合成测试号（如 TEST-00000001），不对应任何真实用户，也不属于任何运营商真实号段。")
-    if not password_from_env:
-        lines.append("")
-        lines.append("提示：本次运行未设置 UAT_SEED_PASSWORD，账号口令使用显式标注的测试专用固定口令（仅 UAT 测试、非生产，清单不打印明文）；正式 UAT 前请设置该环境变量并重新生成。")
     return "\n".join(lines) + "\n"
