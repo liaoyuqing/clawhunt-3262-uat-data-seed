@@ -1,6 +1,6 @@
 匿名可读实测
 仓库: https://github.com/liaoyuqing/clawhunt-3262-uat-data-seed
-远端 HEAD 短 sha: e9348d8
+匿名实测针对的远端 main 提交: fc49829（见下方 git ls-remote 原始输出；本证据文件后续提交可能使 main 再前进一个提交，代码与测试内容不变）
 
 ## 一、raw.githubusercontent.com 逐文件匿名拉取（无任何凭据）
 
@@ -29,7 +29,7 @@
 ## 二、匿名 git 读取与仓库页面
 
 - GET 仓库首页 -> HTTP 200
-- 匿名 git ls-remote refs/heads/main -> 成功，输出: e9348d81a17fe7e5a2d2f7ba7ca9c8e934cf4ea6	refs/heads/main
+- 匿名 git ls-remote refs/heads/main -> 成功，输出: fc4982940638faa7f443026f61f556062eac9588	refs/heads/main
 
 ## 三、公开性核对（GitHub API）
 
