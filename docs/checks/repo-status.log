@@ -1,0 +1,17 @@
+匿名可读实测（raw.githubusercontent.com 与 api.github.com，仓库 HEAD 短 sha 2cd5e49）
+仓库: https://github.com/liaoyuqing/clawhunt-3262-uat-data-seed
+GET README.md -> HTTP 200 (bytes=9647)
+GET app/generator.py -> HTTP 200 (bytes=14792)
+GET app/naming.py -> HTTP 200 (bytes=5207)
+GET app/scan.py -> HTTP 200 (bytes=5287)
+GET app/integrations/crm_client.py -> HTTP 200 (bytes=5360)
+GET docs/checks/ac-states.log -> HTTP 200 (bytes=3690)
+GET docs/checks/pytest.log -> HTTP 200 (bytes=1053)
+GET docs/checks/verify-run.log -> HTTP 200 (bytes=1138)
+GET artifacts/accounts.md -> HTTP 200 (bytes=3445)
+GET scripts/run_checks.py -> HTTP 200 (bytes=2459)
+GET app/cli.py -> HTTP 200 (bytes=10469)
+GET tests/test_determinism.py -> HTTP 200 (bytes=1649)
+仓库元信息（匿名 API）: private=false visibility=public default_branch=main
+GET 仓库首页 -> HTTP 200
+结论: 全部 HTTP 200 且 private=false，匿名可读

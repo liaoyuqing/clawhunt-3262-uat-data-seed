@@ -1,5 +1,3 @@
-$ python scripts/scan_repo_text.py
-[exit=0]
 扫描文件数: 41
 禁用标记词类别数: 6
 私有地址与密钥特征类别数: 8
