@@ -1,0 +1,37 @@
+{
+  "seed": 20260101,
+  "counts": {
+    "uat_club": 2,
+    "uat_staff_account": 12,
+    "uat_member_company": 80,
+    "uat_contact": 200,
+    "uat_lead": 60,
+    "uat_opportunity": 30,
+    "uat_event": 10,
+    "uat_supply_demand": 50,
+    "uat_lease": 40
+  },
+  "table_digests": {
+    "uat_club": "961af046227207971e83e5558cda78d52faf0f77f78661c9c4c9729f59e10e70",
+    "uat_staff_account": "1c12605b360abbf9ed933632d705651915e3e66fc95827aff2092fa5a309fbb5",
+    "uat_member_company": "3692a9c69206894d6b1a0c2ef6312706e3f722b43d83a84c60d768bcc6f3e78a",
+    "uat_contact": "4a27fa2b966048eb2eb6f94e8a237268dffb1fd6a59a63dfceb4c8b35d8f3d2b",
+    "uat_lead": "63fb62ee7a029ae4ef409f2e2533fc6115ea3cac636fb2487a4600086357b93c",
+    "uat_opportunity": "180b73f42414dafe194faf2865cb69ba129c9f8960527987565ffd81194d6049",
+    "uat_event": "c146ec6d8a40ebf1b7c897f62a27656fcf3d34adf1031dfd865b8d713602911c",
+    "uat_supply_demand": "a0012c43fc6e494313c2449519522490f5a44c758ebced717950d3388bcf221d",
+    "uat_lease": "bfb69c9757e4c0a0334935c5629396eb9df49e9f00d586df8a3d3fe7a5dfedf8"
+  },
+  "dataset_digest": "e64b561e56f20fe7f1cbd1ae78323966321a92d42f750768accaf6351e97f415",
+  "positions_covered": [
+    "bd_lead",
+    "bd_specialist",
+    "event_planner",
+    "finance",
+    "front_desk",
+    "member_service",
+    "operation",
+    "platform_admin"
+  ],
+  "crm_mode": "stub"
+}

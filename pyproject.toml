@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clawhunt-3262-uat-data-seed"
+version = "1.0.0"
+description = "会员空间平台 UAT 测试数据准备脚本（订单 3262）"
+requires-python = ">=3.11"
+dependencies = ["SQLAlchemy>=2.0,<3.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0,<9.0"]
+pg16 = ["psycopg[binary]>=3.1,<4.0"]
+
+[tool.setuptools]
+packages = ["app", "app.integrations"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

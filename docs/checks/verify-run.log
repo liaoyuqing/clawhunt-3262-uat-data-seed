@@ -1,0 +1,28 @@
+$ python -m app verify --seed 20260101
+[exit=0]
+=== 逐表行数比对 ===
+| uat_club | 2 | 2 | 一致 |
+| uat_contact | 200 | 200 | 一致 |
+| uat_event | 10 | 10 | 一致 |
+| uat_lead | 60 | 60 | 一致 |
+| uat_lease | 40 | 40 | 一致 |
+| uat_member_company | 80 | 80 | 一致 |
+| uat_opportunity | 30 | 30 | 一致 |
+| uat_staff_account | 12 | 12 | 一致 |
+| uat_supply_demand | 50 | 50 | 一致 |
+
+=== 逐表摘要哈希比对 ===
+| uat_club | 961af04622720797 | 961af04622720797 | 一致 |
+| uat_contact | 4a27fa2b966048eb | 4a27fa2b966048eb | 一致 |
+| uat_event | c146ec6d8a40ebf1 | c146ec6d8a40ebf1 | 一致 |
+| uat_lead | 63fb62ee7a029ae4 | 63fb62ee7a029ae4 | 一致 |
+| uat_lease | bfb69c9757e4c0a0 | bfb69c9757e4c0a0 | 一致 |
+| uat_member_company | 3692a9c69206894d | 3692a9c69206894d | 一致 |
+| uat_opportunity | 180b73f42414dafe | 180b73f42414dafe | 一致 |
+| uat_staff_account | 1c12605b360abbf9 | 1c12605b360abbf9 | 一致 |
+| uat_supply_demand | a0012c43fc6e4943 | a0012c43fc6e4943 | 一致 |
+
+整库摘要哈希: e64b561e56f20fe7f1cbd1ae78323966321a92d42f750768accaf6351e97f415
+两次是否一致: 是
+
+VERIFY_OK

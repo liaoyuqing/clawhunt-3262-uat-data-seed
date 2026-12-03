@@ -1,0 +1,39 @@
+AC编号 | 检查项 | 期望值 | 实测值 | 证据文件
+AC-1 | 会所数量 | 2 | 2 | docs/checks/seed-run.log
+AC-1 | 员工账号数量 | 12 | 12 | docs/checks/seed-run.log
+AC-1 | 员工账号覆盖岗位数 | 8 | 8 | docs/checks/seed-run.log
+AC-1 | 会员企业数量 | 80 | 80 | docs/checks/seed-run.log
+AC-1 | 联系人数量 | 200 | 200 | docs/checks/seed-run.log
+AC-1 | 线索数量 | 60 | 60 | docs/checks/seed-run.log
+AC-1 | 招商商机数量 | 30 | 30 | docs/checks/seed-run.log
+AC-1 | 活动数量 | 10 | 10 | docs/checks/seed-run.log
+AC-1 | 供需条目数量 | 50 | 50 | docs/checks/seed-run.log
+AC-1 | 租约数量 | 40 | 40 | docs/checks/seed-run.log
+AC-1 | 合计行数 | 484 | 484 | docs/checks/seed-run.log
+AC-1 | 会员企业生命周期状态种类 | 5 | 5 | docs/checks/pytest.log tests/test_seed_counts.py
+AC-1 | 会员企业健康分档位种类 | >=3 | 4 | docs/checks/pytest.log tests/test_seed_counts.py
+AC-2 | 同种子两次生成逐表行数一致 | 9 表全一致 | 9 表全一致 | docs/checks/verify-run.log
+AC-2 | 同种子两次生成逐表摘要哈希一致 | 9 表全一致 | 9 表全一致 | docs/checks/verify-run.log
+AC-2 | 同种子两次生成整库摘要哈希一致 | 相同 | e64b561e56f20fe7f1cbd1ae78323966321a92d42f750768accaf6351e97f415 | docs/checks/verify-run.log
+AC-2 | 改种子后摘要变化（反向对照） | 不同 | 不同 | docs/checks/pytest.log tests/test_determinism.py
+AC-2 | 主键两次生成一致 | 相同 | 相同 | docs/checks/pytest.log tests/test_determinism.py
+AC-2 | 密码散列两次生成一致 | 相同 | 相同 | docs/checks/pytest.log tests/test_determinism.py
+AC-2 | pytest 用例总数与结果 | 全部通过 | 24 passed | docs/checks/pytest.log
+AC-3 | 个人信息扫描命中数 | 0 | 0 | docs/checks/scan.log
+AC-3 | 手机号落在合成号段 | 13900000000-13900000999 | 全部命中 | docs/checks/pytest.log tests/test_no_pii.py
+AC-3 | 邮箱域名 | uat.example.invalid | 全部命中 | docs/checks/pytest.log tests/test_no_pii.py
+AC-3 | 姓名合成标记 | UAT- 前缀 | 全部命中 | docs/checks/pytest.log tests/test_no_pii.py
+AC-3 | 企业名与标题虚构标记 | 含虚构标记 | 全部命中 | docs/checks/pytest.log tests/test_no_pii.py
+AC-3 | 统一社会信用代码前缀 | UAT | 全部命中 | docs/checks/pytest.log tests/test_no_pii.py
+AC-3 | 身份证号形态串命中数 | 0 | 0 | docs/checks/pytest.log tests/test_no_pii.py
+交付物-1 | 数据准备脚本可执行 | 生成全部数据并打印统计 | SEED_OK exit=0 | docs/checks/seed-run.log
+交付物-2 | 账号清单输出样例 | 12 个账号按 8 岗位分组 | artifacts/accounts.md | artifacts/accounts.md
+交付物-3 | 使用说明 README | 含运行前提/命令/目录/对接点 | 已提供 | README.md
+依赖-S2CRM | S2-CRM 接口桩推送条数 | 会员企业80 联系人200 线索60 商机30 | 80/200/60/30 | docs/checks/pytest.log tests/test_crm_stub.py
+依赖-S2CRM | 接口桩回读会员主数据 | 返回 external_id 与健康分 | 通过 | docs/checks/pytest.log tests/test_crm_stub.py
+附加-PG16 | PostgreSQL 16 加验逐表行数 | 9 表全 PASS | 9 表全 PASS | docs/checks/pg16-run.log
+附加-PG16 | PostgreSQL 16 加验整库摘要哈希 | 与 SQLite 主路径一致 | e64b561e56f20fe7f1cbd1ae78323966321a92d42f750768accaf6351e97f415 | docs/checks/pg16-run.log
+卫生 | 仓库禁用标记词命中数 | 0 | 0 | docs/checks/text-scan.log
+卫生 | 仓库私有地址与密钥特征命中数 | 0 | 0 | docs/checks/text-scan.log
+卫生 | 一次性跑完全部检查结论 | CHECKS_OK | CHECKS_OK | docs/checks/run-checks.log
+卫生 | 匿名可读实测 | HTTP 200 | 200 | docs/checks/repo-status.log

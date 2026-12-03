@@ -1,0 +1,2 @@
+# 可选：PostgreSQL 16 加验所需驱动
+psycopg[binary]>=3.1,<4.0
