@@ -54,9 +54,12 @@ pip install -r requirements.txt
 
 主路径只用 SQLite 内存库，随 Python 标准库自带，无需额外安装数据库。
 
-运行前必须导出员工口令环境变量（必填，无内置默认值）：
+运行前必须提供员工口令环境变量 UAT_SEED_PASSWORD（必填，无内置默认值，缺失即报错退出）。
+仓库根目录提供 `.env.example` 作为变量清单示例（仅变量名与默认项注释，不含任何真口令），两种设置方式任选：
 
 ```
+cp .env.example .env         # 复制示例后编辑 .env 填入 UAT_SEED_PASSWORD，并在 shell 中载入
+# 或直接在当前 shell 设置：
 export UAT_SEED_PASSWORD=<你的测试口令>    # Windows: set UAT_SEED_PASSWORD=<你的测试口令>
 ```
 
